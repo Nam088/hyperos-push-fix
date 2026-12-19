@@ -7,8 +7,6 @@ com.facebook.orca
 com.facebook.katana
 org.telegram.messenger
 com.zing.zalo
-com.instagram.android
-com.instagram.barcelona
 com.discord
 com.microsoft.teams
 com.google.android.gm

@@ -84,7 +84,7 @@ dumpsys deviceidle whitelist +<pkg>
 am set-standby-bucket <pkg> active
 ```
 
-`device/revert-notify.sh` hoàn tác bằng `appops reset` và xóa app khỏi whitelist Doze.
+`device/revert-notify.sh` chỉ hoàn tác đúng các mục trên: tắt Autostart (mặc định của MIUI), trả quyền chạy nền về mặc định, xóa khỏi whitelist Doze. Các quyền khác của app được giữ nguyên.
 
 ## Lưu ý pháp lý và an toàn
 

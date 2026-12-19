@@ -1,6 +1,7 @@
 #!/system/bin/sh
 # Runs ON the phone (via `adb shell sh`). Undoes unfreeze-notify.sh for the
-# given packages, returning them to the ROM defaults.
+# given packages. Only the ops that unfreeze-notify.sh changed are touched, so
+# other per-app choices (location, clipboard, MIUI permissions) are kept.
 #
 # Usage: sh revert-notify.sh <package> [<package> ...]
 
@@ -14,7 +15,10 @@ for p in "$@"; do
     echo "skip  $p (not installed)"
     continue
   fi
-  appops reset "$p"                              # restore all appops to default
+  appops set "$p" 10008 ignore                    # MIUI default: autostart off
+  appops set "$p" RUN_ANY_IN_BACKGROUND default
+  appops set "$p" RUN_IN_BACKGROUND default
   dumpsys deviceidle whitelist -"$p" >/dev/null
+  am set-standby-bucket "$p" rare 2>/dev/null || true  # let the system re-rank it
   echo "reset $p"
 done
