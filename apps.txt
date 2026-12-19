@@ -1,0 +1,26 @@
+# Packages that fix.sh applies to when no package is passed on the command line.
+# One package per line. Lines starting with # are ignored.
+# Find package names with: adb shell pm list packages -3
+
+# Messaging and social
+com.facebook.orca
+com.facebook.katana
+org.telegram.messenger
+com.zing.zalo
+com.instagram.android
+com.instagram.barcelona
+com.discord
+com.microsoft.teams
+com.google.android.gm
+com.google.android.apps.messaging
+
+# Payments and banking (transfer notifications)
+com.mservice.momotransfer
+com.VCB
+com.mbmobile
+com.tpb.mb.gprsandroid
+vnpay.smartacccount
+
+# Ride hailing
+com.grabtaxi.passenger
+com.gsm.customer
